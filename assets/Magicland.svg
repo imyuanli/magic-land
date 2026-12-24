@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="base" x2="0" y2="1">
+      <stop stop-color="#232a32"/><stop offset="1" stop-color="#080a0c"/>
+    </linearGradient>
+    <linearGradient id="mint" x2="0.6" y2="1">
+      <stop stop-color="#b2ffe7"/><stop offset="1" stop-color="#54d9b3"/>
+    </linearGradient>
+    <linearGradient id="teal" x2="0.6" y2="1">
+      <stop stop-color="#50afa8"/><stop offset="1" stop-color="#17515b"/>
+    </linearGradient>
+  </defs>
+  <rect x="96" y="96" width="832" height="832" rx="190" fill="url(#base)" stroke="#343d43" stroke-width="5"/>
+  <g transform="rotate(-13 422 520)">
+    <rect x="238" y="299" width="368" height="456" rx="86" fill="url(#teal)"/>
+    <path d="M316 395h185m-185 75h165m-165 75h99" fill="none" stroke="#124b52" stroke-width="32" stroke-linecap="round"/>
+  </g>
+  <g transform="rotate(10 607 502)">
+    <rect x="410" y="261" width="380" height="476" rx="90" fill="url(#mint)" stroke="#a3ffe0" stroke-width="4"/>
+    <path d="M500 393h196m-196 96h167m-167 96h95" fill="none" stroke="#14554b" stroke-width="38" stroke-linecap="round"/>
+  </g>
+</svg>
