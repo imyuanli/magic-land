@@ -1,0 +1,35 @@
+{
+  "name": "magic-land",
+  "version": "1.0.0",
+  "productName": "Magicland",
+  "private": true,
+  "description": "Magicland 桌面灵动岛 · 本机剪贴板",
+  "main": "dist/main/index.js",
+  "scripts": {
+    "dev": "npm start",
+    "start": "npm run build && electron .",
+    "build": "tsc -p tsconfig.main.json && vite build --base=./ --outDir=dist/ui",
+    "typecheck": "tsc -p tsconfig.main.json --noEmit && tsc --noEmit",
+    "test": "tsc -p tsconfig.main.json && node --test tests/*.test.cjs",
+    "test:desktop": "npm run build && electron tests/desktop.cjs",
+    "package:mac": "npm run build && node scripts/package-mac.cjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "@types/node": "^24.19.5",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "electron": "^45.8.2",
+    "typescript": "^6.0.3",
+    "vite": "^8.4.6"
+  },
+  "dependencies": {
+    "koffi": "^3.5.1",
+    "motion": "^12.43.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  }
+}
