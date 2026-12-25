@@ -1,9 +1,10 @@
 type Size = { width: number; height: number }
 type Rect = Size & { x: number; y: number }
 
-// Leave a strip below the camera that is both visible and clickable.
-export function compactSize(notch: number): Size {
-  return { width: notch ? 356 : 176, height: Math.max(44, notch + 17) }
+export function compactSize(notch: number, cameraWidth = 210): Size {
+  return notch
+    ? { width: Math.ceil(cameraWidth) + 112, height: Math.round(notch) }
+    : { width: 128, height: 27 }
 }
 
 export function compactBounds(rect: Rect, compact: Size): Rect {
@@ -18,4 +19,14 @@ export function insideIsland(frame: Rect, shape: Size, point: { x: number; y: nu
   const cornerX = Math.max(0, dx - shape.width / 2 + radius)
   const cornerY = Math.max(0, y - shape.height + radius)
   return cornerX ** 2 + cornerY ** 2 <= radius ** 2
+}
+
+export const dockHeight = 36
+export const dockGap = 8
+export function insideDock(frame: Rect, panelHeight: number, width: number, point: { x: number; y: number }) {
+  const center = frame.x + frame.width / 2
+  const radius = dockHeight / 2
+  const dx = Math.max(0, Math.abs(point.x - center) - width / 2 + radius)
+  const dy = point.y - frame.y - panelHeight - dockGap - radius
+  return width > 0 && dx * dx + dy * dy <= radius ** 2
 }

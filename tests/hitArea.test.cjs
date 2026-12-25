@@ -8,7 +8,7 @@ for (const notch of [0, 33, 38]) {
     const frame = compactBounds(screen, compactSize(notch))
     assert.equal(frame.y, screen.y)
     assert.equal(frame.x + frame.width / 2, screen.x + screen.width / 2)
-    assert.ok(frame.height > notch + 12)
+    assert.equal(frame.height, notch || 27)
     assert.ok(frame.width < screen.width)
   })
 }
