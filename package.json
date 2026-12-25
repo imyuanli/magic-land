@@ -1,9 +1,9 @@
 {
   "name": "magic-land",
-  "version": "1.0.0",
+  "version": "2.0.0-beta.4",
   "productName": "Magicland",
   "private": true,
-  "description": "Magicland 桌面灵动岛 · 本机剪贴板",
+  "description": "Magicland 桌面灵动岛工作台",
   "main": "dist/main/index.js",
   "scripts": {
     "dev": "npm start",
@@ -12,6 +12,7 @@
     "typecheck": "tsc -p tsconfig.main.json --noEmit && tsc --noEmit",
     "test": "tsc -p tsconfig.main.json && node --test tests/*.test.cjs",
     "test:desktop": "npm run build && electron tests/desktop.cjs",
+    "package:win": "npm run build && node scripts/package-win.cjs",
     "package:mac": "npm run build && node scripts/package-mac.cjs"
   },
   "keywords": [],
@@ -19,17 +20,30 @@
   "license": "ISC",
   "type": "commonjs",
   "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
     "@types/node": "^24.19.5",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "electron": "^45.8.2",
+    "tailwindcss": "^4.3.5",
+    "tw-animate-css": "^1.5.0",
     "typescript": "^6.0.3",
     "vite": "^8.4.6"
   },
   "dependencies": {
+    "@fontsource-variable/lora": "^5.3.1",
+    "@fontsource-variable/plus-jakarta-sans": "^5.3.1",
+    "@fontsource/ibm-plex-mono": "^5.3.2",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "date-fns": "^4.4.0",
     "koffi": "^3.5.1",
+    "lucide-react": "^1.96.0",
     "motion": "^12.43.0",
+    "radix-ui": "^1.9.1",
     "react": "^19.3.1",
-    "react-dom": "^19.3.1"
+    "react-day-picker": "^10.0.3",
+    "react-dom": "^19.3.1",
+    "tailwind-merge": "^3.7.3"
   }
 }
